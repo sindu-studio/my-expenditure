@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyExpenditure - Income & Expense Tracker</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-dark bg-primary mb-4">
+        <div class="container-fluid">
+            <span class="navbar-brand mb-0 h1">MyExpenditure</span>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Username Input Section -->
+        <div class="card mb-4">
+            <div class="card-body">
+                <form id="usernameForm">
+                    <div class="mb-3">
+                        <label for="usernameInput" class="form-label">Username</label>
+                        <input 
+                            type="text" 
+                            class="form-control" 
+                            id="usernameInput" 
+                            placeholder="Enter username (min 5 chars, 1 uppercase, 1 number, 1 special char)"
+                            required>
+                        <small class="form-text text-muted">
+                            Must contain: at least 5 characters, 1 uppercase letter, 1 number, and 1 special character
+                        </small>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Submit</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Tab Navigation -->
+        <ul class="nav nav-tabs mb-4" id="myTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="data-tab" data-bs-toggle="tab" data-bs-target="#data-content" type="button" role="tab" aria-controls="data-content" aria-selected="true">Data</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="chart-tab" data-bs-toggle="tab" data-bs-target="#chart-content" type="button" role="tab" aria-controls="chart-content" aria-selected="false">Chart</button>
+            </li>
+        </ul>
+
+        <!-- Tab Content -->
+        <div class="tab-content" id="myTabContent">
+            <!-- Data Tab -->
+            <div class="tab-pane fade show active" id="data-content" role="tabpanel" aria-labelledby="data-tab">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">Monthly Income & Expenses</h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="dataForm">
+                            <div class="table-responsive">
+                                <table class="table table-hover">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Month</th>
+                                            <th>Income</th>
+                                            <th>Expense</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- January -->
+                                        <tr>
+                                            <td><label class="form-label mb-0">January</label></td>
+                                            <td><input type="number" class="form-control form-control-sm income-input" data-month="Jan" step="0.01" placeholder="0.00" min="0"></td>
+                                            <td><input type="number" class="form-control form-control-sm expense-input" data-month="Jan" step="0.01" placeholder="0.00" min="0"></td>
+                                        </tr>
+                                        <!-- February -->
+                                        <tr>
+                                            <td><label class="form-label mb-0">February</label></td>
+                                            <td><input type="number" class="form-control form-control-sm income-input" data-month="Feb" step="0.01" placeholder="0.00" min="0"></td>
+                                            <td><input type="number" class="form-control form-control-sm expense-input" data-month="Feb" step="0.01" placeholder="0.00" min="0"></td>
+                                        </tr>
+                                        <!-- March -->
+                                        <tr>
+                                            <td><label class="form-label mb-0">March</label></td>
+                                            <td><input type="number" class="form-control form-control-sm income-input" data-month="Mar" step="0.01" placeholder="0.00" min="0"></td>
+                                            <td><input type="number" class="form-control form-control-sm expense-input" data-month="Mar" step="0.01" placeholder="0.00" min="0"></td>
+                                        </tr>
+                                        <!-- April -->
+                                        <tr>
+                                            <td><label class="form-label mb-0">April</label></td>
+                                            <td><input type="number" class="form-control form-control-sm income-input" data-month="Apr" step="0.01" placeholder="0.00" min="0"></td>
+                                            <td><input type="number" class="form-control form-control-sm expense-input" data-month="Apr" step="0.01" placeholder="0.00" min="0"></td>
+                                        </tr>
+                                        <!-- May -->
+                                        <tr>
+                                            <td><label class="form-label mb-0">May</label></td>
+                                            <td><input type="number" class="form-control form-control-sm income-input" data-month="May" step="0.01" placeholder="0.00" min="0"></td>
+                                            <td><input type="number" class="form-control form-control-sm expense-input" data-month="May" step="0.01" placeholder="0.00" min="0"></td>
+                                        </tr>
+                                        <!-- June -->
+                                        <tr>
+                                            <td><label class="form-label mb-0">June</label></td>
+                                            <td><input type="number" class="form-control form-control-sm income-input" data-month="Jun" step="0.01" placeholder="0.00" min="0"></td>
+                                            <td><input type="number" class="form-control form-control-sm expense-input" data-month="Jun" step="0.01" placeholder="0.00" min="0"></td>
+                                        </tr>
+                                        <!-- July -->
+                                        <tr>
+                                            <td><label class="form-label mb-0">July</label></td>
+                                            <td><input type="number" class="form-control form-control-sm income-input" data-month="Jul" step="0.01" placeholder="0.00" min="0"></td>
+                                            <td><input type="number" class="form-control form-control-sm expense-input" data-month="Jul" step="0.01" placeholder="0.00" min="0"></td>
+                                        </tr>
+                                        <!-- August -->
+                                        <tr>
+                                            <td><label class="form-label mb-0">August</label></td>
+                                            <td><input type="number" class="form-control form-control-sm income-input" data-month="Aug" step="0.01" placeholder="0.00" min="0"></td>
+                                            <td><input type="number" class="form-control form-control-sm expense-input" data-month="Aug" step="0.01" placeholder="0.00" min="0"></td>
+                                        </tr>
+                                        <!-- September -->
+                                        <tr>
+                                            <td><label class="form-label mb-0">September</label></td>
+                                            <td><input type="number" class="form-control form-control-sm income-input" data-month="Sep" step="0.01" placeholder="0.00" min="0"></td>
+                                            <td><input type="number" class="form-control form-control-sm expense-input" data-month="Sep" step="0.01" placeholder="0.00" min="0"></td>
+                                        </tr>
+                                        <!-- October -->
+                                        <tr>
+                                            <td><label class="form-label mb-0">October</label></td>
+                                            <td><input type="number" class="form-control form-control-sm income-input" data-month="Oct" step="0.01" placeholder="0.00" min="0"></td>
+                                            <td><input type="number" class="form-control form-control-sm expense-input" data-month="Oct" step="0.01" placeholder="0.00" min="0"></td>
+                                        </tr>
+                                        <!-- November -->
+                                        <tr>
+                                            <td><label class="form-label mb-0">November</label></td>
+                                            <td><input type="number" class="form-control form-control-sm income-input" data-month="Nov" step="0.01" placeholder="0.00" min="0"></td>
+                                            <td><input type="number" class="form-control form-control-sm expense-input" data-month="Nov" step="0.01" placeholder="0.00" min="0"></td>
+                                        </tr>
+                                        <!-- December -->
+                                        <tr>
+                                            <td><label class="form-label mb-0">December</label></td>
+                                            <td><input type="number" class="form-control form-control-sm income-input" data-month="Dec" step="0.01" placeholder="0.00" min="0"></td>
+                                            <td><input type="number" class="form-control form-control-sm expense-input" data-month="Dec" step="0.01" placeholder="0.00" min="0"></td>
+                                        </tr>
+                                        <!-- Totals Row -->
+                                        <tr class="table-active fw-bold">
+                                            <td>TOTAL</td>
+                                            <td><span id="incomeTotalDisplay">0.00</span></td>
+                                            <td><span id="expenseTotalDisplay">0.00</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chart Tab -->
+            <div class="tab-pane fade" id="chart-content" role="tabpanel" aria-labelledby="chart-tab">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0">Income vs Expenses Chart</h5>
+                            <div class="button-group">
+                                <button type="button" id="generateChartBtn" class="btn btn-primary btn-sm">Generate Chart</button>
+                                <button type="button" id="downloadChartBtn" class="btn btn-success btn-sm">Download PNG</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div id="chartContainer" style="position: relative; height: 400px;">
+                            <canvas id="myChart"></canvas>
+                        </div>
+                        <p id="emptyChartMessage" class="text-muted text-center mt-3" style="display: none;">
+                            No data to display. Please enter data in the Data tab and click "Generate Chart".
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom Script -->
+    <script src="script.js"></script>
+</body>
+</html>
